@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import skyVideo from './assets/sky.mp4'; // Add your sky video file here
 
 const API_KEY = '3080f70708b09e2759550e55cfde8fd9'; // Replace with env variable in production
 
@@ -10,16 +11,6 @@ function App() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [units, setUnits] = useState('metric'); // 'metric' for Celsius, 'imperial' for Fahrenheit
-  const [darkMode, setDarkMode] = useState(false);
-
-  // Toggle dark mode
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
 
   // Geolocation on load
   useEffect(() => {
@@ -89,9 +80,24 @@ function App() {
   const weatherType = weather?.weather[0]?.main.toLowerCase() || 'clear';
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-black text-blue-400' : 'bg-gradient-to-b from-blue-200 to-blue-50 text-blue-600'} transition-colors duration-500 relative overflow-hidden`}>
+    <div className="min-h-screen bg-[#0C4C99] text-black transition-colors duration-500 relative overflow-hidden">
+      {/* Real Sky Passing Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        className="absolute inset-0 w-full h-full object-cover z-0"
+        style={{ filter: 'brightness(1.5) contrast(1.2) saturate(0.8)' }}
+      >
+        <source src={skyVideo} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-white/20 z-5"></div> {/* Semi-transparent white overlay */}
+
       {/* Sky Gaze Background Animation */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none z-10">
         <div className="cloud cloud1"></div>
         <div className="cloud cloud2"></div>
         <div className="cloud cloud3"></div>
@@ -111,24 +117,23 @@ function App() {
         )}
       </div>
 
-      <div className="container mx-auto p-4 max-w-4xl lg:max-w-6xl xl:max-w-7xl relative z-10">
+      <div className="container mx-auto p-4 max-w-4xl lg:max-w-6xl xl:max-w-7xl relative z-20">
         {/* Header */}
         <header className="flex flex-col md:flex-row justify-between items-center mb-6 space-y-4 md:space-y-0 animate-fade-in">
-          <h1 className="text-3xl md:text-4xl font-bold text-blue-800 dark:text-blue-200 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-300 cursor-pointer animate-pulse-slow">
-            Weather Report
-          </h1>
+          <div className="text-center md:text-left">
+            <h1 className="text-3xl md:text-4xl font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 cursor-pointer animate-pulse-slow drop-shadow-lg">
+              SkyGaze Weather Report
+            </h1>
+            <p className="text-2xl font-bold p-4 md:text-base font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg mt-1">
+              Discover the skies with real-time weather updates
+            </p>
+          </div>
           <div className="flex space-x-4">
             <button
               onClick={toggleUnits}
-              className="px-4 py-2 bg-gradient-to-r from-blue-800 to-blue-900 dark:from-blue-700 dark:to-blue-800 text-white font-bold rounded-lg hover:scale-105 hover:shadow-xl hover:shadow-blue-500/50 hover:from-blue-900 hover:to-blue-950 dark:hover:from-blue-800 dark:hover:to-blue-900 transition-all duration-300 animate-bounce-on-hover"
+              className="px-4 py-2 bg-white/20 backdrop-blur-sm font-serif text-black font-extrabold rounded-lg hover:scale-105 hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-300 animate-bounce-on-hover drop-shadow-lg"
             >
               {units === 'metric' ? '°F' : '°C'}
-            </button>
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="px-4 py-2 bg-gradient-to-r from-gray-800 to-gray-900 dark:from-gray-700 dark:to-gray-800 text-white font-bold rounded-lg hover:scale-105 hover:shadow-xl hover:shadow-gray-500/50 hover:from-gray-900 hover:to-gray-950 dark:hover:from-gray-800 dark:hover:to-gray-900 transition-all duration-300 animate-bounce-on-hover"
-            >
-              {darkMode ? 'Light Mode' : 'Dark Mode'}
             </button>
           </div>
         </header>
@@ -141,11 +146,11 @@ function App() {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Enter city name"
-              className="flex-1 p-3 border border-blue-300 dark:border-blue-500 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-800 dark:focus:ring-blue-400 bg-white dark:bg-gray-800 text-blue-900 dark:text-blue-100 font-bold hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md focus:shadow-lg transition-all duration-300"
+              className="flex-1 p-3 border border-blue-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-800 bg-white/20 backdrop-blur-sm font-serif text-black font-extrabold hover:border-blue-500 hover:shadow-md focus:shadow-lg transition-all duration-300 drop-shadow-lg"
             />
             <button
               type="submit"
-              className="px-6 py-3 bg-gradient-to-r from-blue-800 to-blue-900 dark:from-blue-700 dark:to-blue-800 text-white font-bold rounded-r-lg hover:scale-105 hover:shadow-xl hover:shadow-blue-500/50 hover:from-blue-900 hover:to-blue-950 dark:hover:from-blue-800 dark:hover:to-blue-900 transition-all duration-300 animate-bounce-on-hover"
+              className="px-6 py-3 bg-white/20 backdrop-blur-sm font-serif text-black font-extrabold rounded-r-lg hover:scale-105 hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-300 animate-bounce-on-hover drop-shadow-lg"
             >
               Search
             </button>
@@ -153,33 +158,33 @@ function App() {
         </form>
 
         {/* Error */}
-        {error && <p className="text-red-800 dark:text-red-300 font-bold mb-4 hover:text-red-900 dark:hover:text-red-200 transition-colors duration-300 animate-fade-in">{error}</p>}
+        {error && <p className="font-serif text-red-900 font-extrabold mb-4 hover:text-red-700 transition-colors duration-300 animate-fade-in drop-shadow-lg">{error}</p>}
 
         {/* Loading */}
-        {loading && <p className="text-center font-bold text-blue-800 dark:text-blue-200 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-300 animate-pulse">Loading...</p>}
+        {loading && <p className="text-center font-serif text-black font-extrabold hover:text-gray-800 transition-colors duration-300 animate-pulse drop-shadow-lg">Loading...</p>}
 
         {/* Current Weather */}
         {weather && (
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-2xl hover:scale-[1.02] hover:border-blue-500 dark:hover:border-blue-400 border border-gray-200 dark:border-gray-600 transition-all duration-300 mb-6 animate-fade-in-up">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-blue-800 dark:text-blue-200 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-300">
+          <div className="p-6 bg-white/20 backdrop-blur-sm rounded-lg shadow-md hover:shadow-2xl hover:scale-[1.02] border border-white/20 transition-all duration-300 mb-6 animate-fade-in-up">
+            <h2 className="text-2xl md:text-3xl font-extrabold font-serif mb-4 text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
               {weather.name}, {weather.sys.country}
             </h2>
             <div className="flex items-center mb-4">
               <img
                 src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
                 alt={weather.weather[0].description}
-                className="w-16 h-16 md:w-20 md:h-20 hover:scale-110 transition-transform duration-300 animate-pulse-slow"
+                className="w-16 h-16 md:w-20 md:h-20 hover:scale-110 transition-transform duration-300 animate-pulse-slow drop-shadow-lg"
               />
               <div className="ml-4">
-                <p className="text-4xl md:text-5xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-500 transition-colors duration-300">
+                <p className="text-4xl md:text-5xl font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
                   {Math.round(weather.main.temp)}°{units === 'metric' ? 'C' : 'F'}
                 </p>
-                <p className="capitalize font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-500 transition-colors duration-300">
+                <p className="capitalize font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
                   {weather.weather[0].description}
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm md:text-base font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-500 transition-colors duration-300">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm md:text-base font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
               <p>Feels like: {Math.round(weather.main.feels_like)}°</p>
               <p>Humidity: {weather.main.humidity}%</p>
               <p>Wind: {weather.wind.speed} {units === 'metric' ? 'm/s' : 'mph'}</p>
@@ -190,25 +195,25 @@ function App() {
 
         {/* 5-Day Forecast */}
         {forecast.length > 0 && (
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-2xl hover:scale-[1.02] hover:border-blue-500 dark:hover:border-blue-400 border border-gray-200 dark:border-gray-600 transition-all duration-300 animate-fade-in-up">
-            <h3 className="text-xl md:text-2xl font-bold mb-4 text-blue-800 dark:text-blue-200 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-300">
+          <div className="p-6 bg-white/20 backdrop-blur-sm rounded-lg shadow-md hover:shadow-2xl hover:scale-[1.02] border border-white/20 transition-all duration-300 animate-fade-in-up">
+            <h3 className="text-xl md:text-2xl font-extrabold font-serif mb-4 text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
               5-Day Forecast
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {forecast.map((day, index) => (
-                <div key={index} className="text-center p-4 border border-blue-300 dark:border-blue-500 rounded-lg hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-gradient-to-br hover:from-blue-50 hover:to-white dark:hover:from-gray-700 dark:hover:to-gray-800 transition-all duration-300 animate-fade-in-up">
-                  <p className="font-bold text-blue-800 dark:text-blue-200 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-300">
+                <div key={index} className="text-center p-4 bg-white/20 backdrop-blur-sm border border-white/20 rounded-lg hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 animate-fade-in-up">
+                  <p className="font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
                     {new Date(day.dt * 1000).toLocaleDateString()}
                   </p>
                   <img
                     src={`https://openweathermap.org/img/wn/${day.weather[0].icon}.png`}
                     alt={day.weather[0].description}
-                    className="w-12 h-12 md:w-16 md:h-16 mx-auto my-2 hover:scale-110 transition-transform duration-300 animate-pulse-slow"
+                    className="w-12 h-12 md:w-16 md:h-16 mx-auto my-2 hover:scale-110 transition-transform duration-300 animate-pulse-slow drop-shadow-lg"
                   />
-                  <p className="text-lg md:text-xl font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-500 transition-colors duration-300">
+                  <p className="text-lg md:text-xl font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
                     {Math.round(day.main.temp)}°
                   </p>
-                  <p className="text-sm md:text-base capitalize font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-500 transition-colors duration-300">
+                  <p className="text-sm md:text-base capitalize font-extrabold font-serif text-black hover:text-gray-800 transition-colors duration-300 drop-shadow-lg">
                     {day.weather[0].description}
                   </p>
                 </div>
