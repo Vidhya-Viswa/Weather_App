@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import skyVideo from './assets/sky.mp4'; // Add your sky video file here
+import skyVideo from './assets/Sky.mp4'; // Add your sky video file here
 
 const API_KEY = '3080f70708b09e2759550e55cfde8fd9'; // Replace with env variable in production
 
